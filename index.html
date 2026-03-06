@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samta Online Services - Government Document & Admission Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 10px 10px 0 0;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #4a90e2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Service Categories */
+        .service-section {
+            margin-bottom: 40px;
+        }
+
+        .service-section h2 {
+            color: #4a90e2;
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .service-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .service-item h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .service-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .document-badge {
+            display: inline-block;
+            background: #4a90e2;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        /* Document Requirements Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #4a90e2;
+        }
+
+        .document-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .document-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #4a90e2;
+        }
+
+        /* Agriculture Section */
+        .agriculture-section {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .agriculture-section h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .agriculture-contact {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .agriculture-contact p {
+            font-size: 1.2em;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .agriculture-contact {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 SAMTA ONLINE SERVICES</h1>
+            <p class="tagline">Your One-Stop Solution for All Government Services & Document Assistance</p>
+            <div class="contact-info">
+                <p>📞 Call Us: 9130003502 | 9325160502</p>
+                <p>🏢 Managed & Run By: Professional Team</p>
+                <p>📍 हरिजन के लागू करें - कृषि विभाग, केंद्र संचालन सहायता</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Education Section -->
+            <div class="service-section">
+                <h2>📚 Education & Admission Services</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>🎓 All Types of Admission Forms</h3>
+                        <p>School, College, Engineering & Medical (After 12th)</p>
+                        <span class="document-badge" onclick="showDocuments('admission')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🏛️ Gov. Jobs Online Form</h3>
+                        <p>Sarkari Naukri Application Assistance</p>
+                        <span class="document-badge" onclick="showDocuments('govtJobs')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banking & Financial Section -->
+            <div class="service-section">
+                <h2>💰 Banking & Financial Services</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>🏦 Kotak Savings Bank Account</h3>
+                        <p>Zero Balance Account Opening</p>
+                        <span class="document-badge" onclick="showDocuments('bankAccount')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>💳 VISA / VisaMAX YOJANA</h3>
+                        <p>Visa Assistance & Government Scheme</p>
+                        <span class="document-badge" onclick="showDocuments('visa')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government Documents Section -->
+            <div class="service-section">
+                <h2>🆔 Government ID & Certificates</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>🪪 Aadhar Card Services</h3>
+                        <p>New Enrollment & Updates</p>
+                        <span class="document-badge" onclick="showDocuments('aadhar')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🗳️ Voter ID Card</h3>
+                        <p>New Registration & Smart Card</p>
+                        <span class="document-badge" onclick="showDocuments('voter')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🆔 Non-Civilian Identity Card</h3>
+                        <p>Defense & Paramilitary Personnel</p>
+                        <span class="document-badge" onclick="showDocuments('nonCivilian')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>💳 Smart Card</h3>
+                        <p>Various Government Smart Cards</p>
+                        <span class="document-badge" onclick="showDocuments('smartCard')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property & Land Records -->
+            <div class="service-section">
+                <h2>🏠 Property & Land Services</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>📄 7/12 BA Property Card</h3>
+                        <p>Land Record Extract & Property Card</p>
+                        <span class="document-badge" onclick="showDocuments('property')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🏡 E-HRA Registration</h3>
+                        <p>House Rent Allowance Registration</p>
+                        <span class="document-badge" onclick="showDocuments('hra')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business & License Section -->
+            <div class="service-section">
+                <h2>📋 Business & License Services</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>📝 GST Registration</h3>
+                        <p>Goods and Services Tax Registration</p>
+                        <span class="document-badge" onclick="showDocuments('gst')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🍔 Food License (FSSAI)</h3>
+                        <p>Food Safety License Registration</p>
+                        <span class="document-badge" onclick="showDocuments('food')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>📊 E-Shram Card</h3>
+                        <p>Unorganized Workers Registration</p>
+                        <span class="document-badge" onclick="showDocuments('eshram')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🎯 EWS Certificate</h3>
+                        <p>Economically Weaker Section Certificate</p>
+                        <span class="document-badge" onclick="showDocuments('ews')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health & Welfare Schemes -->
+            <div class="service-section">
+                <h2>❤️ Health & Welfare Schemes</h2>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h3>🏥 AYUSHMAN BHARAT CARD</h3>
+                        <p>PM-JAY Health Insurance</p>
+                        <span class="document-badge" onclick="showDocuments('ayushman')">📋 Required Documents</span>
+                    </div>
+                    <div class="service-item">
+                        <h3>🌾 MGNREGA</h3>
+                        <p>Job Card & Employment Registration</p>
+                        <span class="document-badge" onclick="showDocuments('mgnrega')">📋 Required Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MGNREGA Related Schemes -->
+            <div class="service-section">
+                <h2>🌱 MGNREGA & Rural Development Schemes</h2>
+                <div class="service-grid">
+                    <div class="service-item">MGNREGS - Employment Guarantee Scheme</div>
+                    <div class="service-item">MGNRLM - Rural Livelihood Mission</div>
+                    <div class="service-item">MGNRHN - Rural Health Mission</div>
+                    <div class="service-item">MGNRWM - Water Mission</div>
+                    <div class="service-item">MGNRUMP - Urban Migration Programme</div>
+                    <div class="service-item">MGNRHB - Housing Board</div>
+                    <div class="service-item">MGNRRDP - Road Development Project</div>
+                    <div class="service-item">MGNRDWP - Drinking Water Supply Project</div>
+                </div>
+            </div>
+
+            <!-- Agriculture Section from Second Image -->
+            <div class="agriculture-section">
+                <h3>🌾 अग्नि संकेत - कृषि विभाग</h3>
+                <p>ID: 10505403280271071289</p>
+                <p>हरिजन के लागू करें - Special Services for Harijan Community</p>
+                <div class="agriculture-contact">
+                    <p>📞 9130003502</p>
+                    <p>📞 9325160502</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Samta Online Services. All Rights Reserved.</p>
+            <p>Managed & Run By: Professional Team | Government Document & Admission Services</p>
+        </footer>
+    </div>
+
+    <!-- Document Requirements Modal -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Required Documents</h2>
+            <ul id="documentList" class="document-list">
+                <!-- Documents will be populated here -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Document requirements database
+        const documentRequirements = {
+            admission: {
+                title: "Admission Form Required Documents",
+                documents: [
+                    "10th & 12th Mark Sheets",
+                    "School Leaving Certificate",
+                    "Aadhar Card",
+                    "Passport Size Photos (4)",
+                    "Caste Certificate (if applicable)",
+                    "Income Certificate",
+                    "Domicile Certificate",
+                    "Migration Certificate"
+                ]
+            },
+            govtJobs: {
+                title: "Government Job Application Documents",
+                documents: [
+                    "10th, 12th & Graduation Certificates",
+                    "Aadhar Card",
+                    "PAN Card",
+                    "Caste Certificate",
+                    "Domicile Certificate",
+                    "Passport Photos",
+                    "Valid Email & Mobile Number",
+                    "Signature Scan Copy"
+                ]
+            },
+            bankAccount: {
+                title: "Bank Account Opening Documents",
+                documents: [
+                    "Aadhar Card",
+                    "PAN Card",
+                    "Passport Size Photos (2)",
+                    "Voter ID or Driving License",
+                    "Proof of Address (Electricity Bill/Passport)",
+                    "Initial Deposit (if required)"
+                ]
+            },
+            aadhar: {
+                title: "Aadhar Card Documents",
+                documents: [
+                    "Proof of Identity (Voter ID/Passport/Driving License)",
+                    "Proof of Address (Ration Card/Bank Passbook)",
+                    "Proof of Date of Birth (Birth Certificate/SSC Certificate)",
+                    "Passport Size Photos"
+                ]
+            },
+            voter: {
+                title: "Voter ID Card Documents",
+                documents: [
+                    "Aadhar Card",
+                    "Passport Size Photos (2)",
+                    "Proof of Age (Birth Certificate/SSC Certificate)",
+                    "Proof of Residence (Ration Card/Bank Passbook)",
+                    "Form 6 Application Form"
+                ]
+            },
+            property: {
+                title: "7/12 BA Property Card Documents",
+                documents: [
+                    "Previous 7/12 Extract",
+                    "Property Owner's Aadhar Card",
+                    "Sale Deed/Title Deed",
+                    "Mutation Documents",
+                    "Land Tax Receipts",
+                    "Survey Number Details"
+                ]
+            },
+            gst: {
+                title: "GST Registration Documents",
+                documents: [
+                    "PAN Card of Business",
+                    "Aadhar Card of Proprietor/Partners",
+                    "Proof of Business Registration",
+                    "Bank Account Statement",
+                    "Proof of Business Address (Rent Agreement/Electricity Bill)",
+                    "Passport Photos of Proprietor",
+                    "Digital Signature"
+                ]
+            },
+            food: {
+                title: "Food License (FSSAI) Documents",
+                documents: [
+                    "Photo ID Proof of Owner",
+                    "Business Address Proof",
+                    "Food Safety Management Plan",
+                    "List of Food Products",
+                    "Water Testing Report",
+                    "Layout Plan of Premises",
+                    "Partnership Deed/MOA (if company)"
+                ]
+            },
+            ayushman: {
+                title: "Ayushman Bharat Card Documents",
+                documents: [
+                    "Aadhar Card of All Family Members",
+                    "Ration Card",
+                    "Income Certificate (if applicable)",
+                    "BPL Certificate (if applicable)",
+                    "Mobile Number",
+                    "Passport Photos of Head of Family"
+                ]
+            },
+            mgnrega: {
+                title: "MGNREGA Job Card Documents",
+                documents: [
+                    "Aadhar Card of All Adult Members",
+                    "BPL Certificate (if applicable)",
+                    "Passport Photos",
+                    "Bank Account Details",
+                    "Residence Proof",
+                    "Family Details",
+                    "Job Application Form"
+                ]
+            },
+            ews: {
+                title: "EWS Certificate Documents",
+                documents: [
+                    "Income Certificate of Family",
+                    "Aadhar Card",
+                    "Ration Card",
+                    "Property Details",
+                    "Self Declaration",
+                    "Passport Photos",
+                    "Form for EWS Certificate"
+                ]
+            },
+            eshram: {
+                title: "E-Shram Card Documents",
+                documents: [
+                    "Aadhar Card",
+                    "Bank Account Details",
+                    "Mobile Number",
+                    "Passport Photo",
+                    "Proof of Occupation",
+                    "Age Proof"
+                ]
+            },
+            visa: {
+                title: "Visa / VisaMAX Yojana Documents",
+                documents: [
+                    "Valid Passport",
+                    "Aadhar Card",
+                    "PAN Card",
+                    "Bank Statements (6 months)",
+                    "Income Tax Returns",
+                    "Employment Proof",
+                    "Travel Itinerary",
+                    "Passport Photos"
+                ]
+            },
+            hra: {
+                title: "E-HRA Registration Documents",
+                documents: [
+                    "Aadhar Card",
+                    "PAN Card",
+                    "Rent Agreement",
+                    "Landlord's PAN",
+                    "Salary Slips",
+                    "Bank Statement",
+                    "Form 12BB"
+                ]
+            },
+            nonCivilian: {
+                title: "Non-Civilian Identity Card Documents",
+                documents: [
+                    "Service Certificate",
+                    "Aadhar Card",
+                    "Recent Photograph",
+                    "Dependent Certificate (if applicable)",
+                    "Unit Authorization Letter",
+                    "PAN Card"
+                ]
+            },
+            smartCard: {
+                title: "Smart Card Documents",
+                documents: [
+                    "Existing ID Proof",
+                    "Aadhar Card",
+                    "Passport Photos",
+                    "Application Form",
+                    "Fee Receipt (if applicable)"
+                ]
+            }
+        };
+
+        function showDocuments(service) {
+            const modal = document.getElementById('documentModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const documentList = document.getElementById('documentList');
+            
+            if (documentRequirements[service]) {
+                modalTitle.textContent = documentRequirements[service].title;
+                documentList.innerHTML = '';
+                documentRequirements[service].documents.forEach(doc => {
+                    const li = document.createElement('li');
+                    li.textContent = doc;
+                    documentList.appendChild(li);
+                });
+            } else {
+                modalTitle.textContent = 'Documents Required';
+                documentList.innerHTML = '<li>Please contact our office for specific document requirements</li>';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('documentModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('documentModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
